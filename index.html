@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#05060f">
+  <title>버티는 하루 · 30초 스트레스 해소 오락실</title>
+  <meta name="description" content="생각은 잠시 끄고, 30초만 부수고 터뜨리세요! 버티는 하루의 스트레스 해소 미니게임 오락실.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="버티는 하루">
+  <meta property="og:title" content="버티는 하루 · 30초 스트레스 해소 오락실">
+  <meta property="og:description" content="생각은 잠시 끄고, 30초만 부수고 터뜨리세요!">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%95%B9%EF%B8%8F%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-0: #05060f;
+      --bg-1: #0a0c24;
+      --bg-2: #141038;
+      --text: #f4f6ff;
+      --muted: #b9c0e4;
+      --dim: #868cba;
+      --cyan: #3ee9ff;
+      --purple: #b16bff;
+      --pink: #ff4fd8;
+      --yellow: #ffe04a;
+      --radius-card: 24px;
+      --font: "Noto Sans KR", system-ui, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Segoe UI", Roboto, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { -webkit-text-size-adjust: 100%; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      background: var(--bg-0);
+      color: var(--text);
+      font-family: var(--font);
+      line-height: 1.5;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* ---------- 배경 (네온 아케이드) ---------- */
+    .bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+      background:
+        radial-gradient(70% 46% at 50% -6%, rgba(62, 233, 255, 0.26), transparent 70%),
+        radial-gradient(46% 36% at 104% 22%, rgba(255, 79, 216, 0.22), transparent 72%),
+        radial-gradient(52% 42% at -8% 66%, rgba(177, 107, 255, 0.24), transparent 72%),
+        radial-gradient(60% 40% at 50% 108%, rgba(62, 233, 255, 0.12), transparent 70%),
+        linear-gradient(180deg, #070a20 0%, #0a0a26 42%, #06071a 100%);
+    }
+
+    /* 바닥 원근 네온 그리드 */
+    .bg-grid {
+      position: absolute;
+      left: -35%;
+      right: -35%;
+      bottom: -10%;
+      height: 46vh;
+      background-image:
+        linear-gradient(rgba(62, 233, 255, 0.28) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(177, 107, 255, 0.26) 1px, transparent 1px);
+      background-size: 54px 54px;
+      transform: perspective(420px) rotateX(63deg);
+      transform-origin: top center;
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 22%, #000 68%, transparent 100%);
+      mask-image: linear-gradient(to bottom, transparent 0%, #000 22%, #000 68%, transparent 100%);
+      animation: grid-scroll 16s linear infinite;
+      opacity: 0.8;
+    }
+
+    @keyframes grid-scroll {
+      to { background-position: 0 54px, 0 0; }
+    }
+
+    /* 은은한 스캔라인 */
+    .bg-scan {
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 4px);
+      opacity: 0.45;
+      mix-blend-mode: overlay;
+    }
+
+    /* 네온 버블 */
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.55;
+      background:
+        radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.9) 0 5%, rgba(255, 255, 255, 0.28) 12%, var(--orb) 46%, rgba(255, 255, 255, 0) 70%);
+      box-shadow: 0 0 42px var(--orb-glow), inset 0 0 18px rgba(255, 255, 255, 0.22);
+      animation: orb-float var(--dur, 9s) ease-in-out var(--delay, 0s) infinite alternate;
+    }
+
+    .orb-1 { width: 118px; height: 118px; top: 9%; left: -46px; --orb: rgba(62, 233, 255, 0.55); --orb-glow: rgba(62, 233, 255, 0.35); --dur: 10s; }
+    .orb-2 { width: 76px; height: 76px; top: 4%; right: -22px; --orb: rgba(255, 79, 216, 0.55); --orb-glow: rgba(255, 79, 216, 0.35); --dur: 8s; --delay: -2s; }
+    .orb-3 { width: 44px; height: 44px; top: 24%; right: 9%; --orb: rgba(255, 224, 74, 0.55); --orb-glow: rgba(255, 224, 74, 0.3); --dur: 7s; --delay: -4s; }
+    .orb-4 { width: 96px; height: 96px; bottom: 10%; left: -34px; --orb: rgba(177, 107, 255, 0.55); --orb-glow: rgba(177, 107, 255, 0.35); --dur: 11s; --delay: -3s; }
+    .orb-5 { width: 62px; height: 62px; bottom: 17%; right: -18px; --orb: rgba(62, 233, 255, 0.5); --orb-glow: rgba(62, 233, 255, 0.3); --dur: 9s; --delay: -5s; }
+
+    @keyframes orb-float {
+      from { transform: translate3d(0, 0, 0) scale(1); }
+      to { transform: translate3d(10px, -22px, 0) scale(1.06); }
+    }
+
+    /* 반짝이는 별 */
+    .spark {
+      position: absolute;
+      font-size: 15px;
+      line-height: 1;
+      color: var(--spark, var(--cyan));
+      text-shadow: 0 0 10px var(--spark, var(--cyan)), 0 0 22px var(--spark, var(--cyan));
+      opacity: 0.7;
+      animation: twinkle 3.4s ease-in-out var(--delay, 0s) infinite alternate;
+    }
+    .spark-1 { top: 10%; left: 12%; --spark: var(--yellow); }
+    .spark-2 { top: 18%; right: 14%; --spark: var(--cyan); --delay: -1.2s; font-size: 11px; }
+    .spark-3 { top: 40%; left: 4%; --spark: var(--pink); --delay: -2.1s; font-size: 12px; }
+    .spark-4 { bottom: 26%; right: 6%; --spark: var(--yellow); --delay: -0.7s; font-size: 13px; }
+
+    @keyframes twinkle {
+      from { opacity: 0.25; transform: scale(0.82) rotate(0deg); }
+      to { opacity: 0.9; transform: scale(1.12) rotate(18deg); }
+    }
+
+    /* ---------- 본문 셸 ---------- */
+    .shell {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 500px;
+      min-height: 100vh;
+      min-height: 100dvh;
+      margin: 0 auto;
+      padding: clamp(34px, 8vh, 68px) clamp(18px, 5.2vw, 28px) calc(26px + env(safe-area-inset-bottom, 0px));
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    /* ---------- 헤더 ---------- */
+    .hero {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .badge {
+      margin: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: clamp(0.76rem, 3.2vw, 0.86rem);
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      color: #c2f7ff;
+      background: linear-gradient(180deg, rgba(62, 233, 255, 0.14), rgba(62, 233, 255, 0.05));
+      border: 1px solid rgba(62, 233, 255, 0.48);
+      box-shadow: 0 0 16px rgba(62, 233, 255, 0.22), inset 0 0 14px rgba(62, 233, 255, 0.08);
+      text-shadow: 0 0 10px rgba(62, 233, 255, 0.55);
+      animation: badge-glow 3.2s ease-in-out infinite alternate;
+    }
+
+    @keyframes badge-glow {
+      from { box-shadow: 0 0 12px rgba(62, 233, 255, 0.18), inset 0 0 12px rgba(62, 233, 255, 0.06); }
+      to { box-shadow: 0 0 24px rgba(62, 233, 255, 0.36), inset 0 0 16px rgba(62, 233, 255, 0.12); }
+    }
+
+    .title {
+      margin: 2px 0 0;
+      font-size: clamp(2.7rem, 13vw, 4rem);
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      background: linear-gradient(180deg, #ffffff 8%, #a6f5ff 52%, #cfa6ff 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 12px rgba(62, 233, 255, 0.5)) drop-shadow(0 0 30px rgba(177, 107, 255, 0.4));
+      animation: title-glow 4.4s ease-in-out infinite alternate;
+    }
+
+    @keyframes title-glow {
+      from { filter: drop-shadow(0 0 10px rgba(62, 233, 255, 0.42)) drop-shadow(0 0 26px rgba(177, 107, 255, 0.34)); }
+      to { filter: drop-shadow(0 0 16px rgba(62, 233, 255, 0.62)) drop-shadow(0 0 40px rgba(255, 79, 216, 0.42)); }
+    }
+
+    .tagline {
+      margin: 0;
+      font-size: clamp(0.98rem, 4vw, 1.1rem);
+      font-weight: 500;
+      color: #d3d9ff;
+      letter-spacing: -0.01em;
+      word-break: keep-all;
+      text-shadow: 0 0 18px rgba(177, 107, 255, 0.35);
+    }
+
+    /* ---------- 게임 카드 ---------- */
+    .games {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .card {
+      --edge: linear-gradient(135deg, var(--yellow), var(--cyan) 55%, var(--purple));
+      --glow: rgba(62, 233, 255, 0.22);
+      --glow-strong: rgba(62, 233, 255, 0.4);
+      --accent: #ffe37a;
+      --cta: #6ff0ff;
+      --icon-bg: linear-gradient(145deg, rgba(255, 224, 74, 0.26), rgba(62, 233, 255, 0.16));
+      --icon-border: rgba(255, 224, 74, 0.5);
+      --icon-glow: rgba(255, 224, 74, 0.3);
+
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      min-height: 152px;
+      padding: 22px 18px 22px 20px;
+      border-radius: var(--radius-card);
+      border: 2px solid transparent;
+      background:
+        linear-gradient(160deg, rgba(24, 28, 68, 0.94), rgba(10, 12, 32, 0.97)) padding-box,
+        var(--edge) border-box;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45), 0 0 28px var(--glow), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+      color: var(--text);
+      text-decoration: none;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, filter 0.25s ease;
+      isolation: isolate;
+    }
+
+    .card--balloon {
+      --edge: linear-gradient(135deg, var(--purple), var(--pink) 55%, var(--cyan));
+      --glow: rgba(255, 79, 216, 0.22);
+      --glow-strong: rgba(255, 79, 216, 0.42);
+      --accent: #ffb3ee;
+      --cta: #ff92ea;
+      --icon-bg: linear-gradient(145deg, rgba(255, 79, 216, 0.28), rgba(177, 107, 255, 0.18));
+      --icon-border: rgba(255, 79, 216, 0.52);
+      --icon-glow: rgba(255, 79, 216, 0.32);
+    }
+
+    @media (hover: hover) {
+      .card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55), 0 0 40px var(--glow-strong), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      }
+      .card:hover .card-arrow { transform: translateX(5px); }
+    }
+
+    .card:active {
+      transform: translateY(1px) scale(0.985);
+      transition-duration: 0.08s;
+    }
+
+    .card:focus-visible {
+      outline: 3px solid #ffffff;
+      outline-offset: 4px;
+    }
+
+    /* 카드 위를 지나가는 네온 광택 */
+    .card-shine {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .card-shine::before {
+      content: "";
+      position: absolute;
+      top: -30%;
+      bottom: -30%;
+      left: -70%;
+      width: 42%;
+      background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.16), transparent);
+      transform: skewX(-20deg);
+      animation: card-shine 5.6s ease-in-out infinite;
+    }
+
+    .card--balloon .card-shine::before { animation-delay: 1.4s; }
+
+    @keyframes card-shine {
+      0%, 62% { left: -70%; }
+      100% { left: 140%; }
+    }
+
+    .card-icon {
+      position: relative;
+      z-index: 1;
+      flex: 0 0 auto;
+      width: 68px;
+      height: 68px;
+      border-radius: 22px;
+      display: grid;
+      place-items: center;
+      font-size: 34px;
+      line-height: 1;
+      background:
+        radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.26), transparent 55%),
+        var(--icon-bg);
+      border: 1px solid var(--icon-border);
+      box-shadow: inset 0 0 18px rgba(255, 255, 255, 0.08), 0 0 22px var(--icon-glow);
+      animation: icon-bob 3.2s ease-in-out infinite alternate;
+    }
+
+    .card--balloon .card-icon { animation-delay: -1.3s; }
+
+    @keyframes icon-bob {
+      from { transform: translateY(-2px) rotate(-3deg); }
+      to { transform: translateY(3px) rotate(3deg); }
+    }
+
+    .card-body {
+      position: relative;
+      z-index: 1;
+      flex: 1 1 auto;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      text-align: left;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px 8px;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: clamp(1.1rem, 4.7vw, 1.3rem);
+      font-weight: 800;
+      line-height: 1.3;
+      letter-spacing: -0.015em;
+      color: #ffffff;
+      text-shadow: 0 0 14px rgba(255, 255, 255, 0.18);
+      word-break: keep-all;
+    }
+
+    .card-accent {
+      color: var(--accent);
+      font-weight: 800;
+      text-shadow: 0 0 14px rgba(255, 224, 74, 0.26);
+    }
+
+    .card--balloon .card-accent { text-shadow: 0 0 14px rgba(255, 79, 216, 0.3); }
+
+    .new-badge {
+      position: absolute;
+      top: -13px;
+      right: 18px;
+      z-index: 3;
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 900;
+      letter-spacing: 0.09em;
+      line-height: 1.45;
+      color: #1a1200;
+      background: linear-gradient(135deg, #fff37a, #ffb92e);
+      box-shadow: 0 0 12px rgba(255, 224, 74, 0.8), 0 0 26px rgba(255, 224, 74, 0.38);
+      animation: new-pulse 1.8s ease-in-out infinite;
+    }
+
+    @keyframes new-pulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 10px rgba(255, 224, 74, 0.65), 0 0 22px rgba(255, 224, 74, 0.3); }
+      50% { transform: scale(1.08); box-shadow: 0 0 16px rgba(255, 224, 74, 0.95), 0 0 34px rgba(255, 224, 74, 0.5); }
+    }
+
+    .card-desc {
+      font-size: clamp(0.83rem, 3.4vw, 0.9rem);
+      line-height: 1.55;
+      color: var(--muted);
+      word-break: keep-all;
+    }
+
+    .nowrap { white-space: nowrap; }
+
+    .card-cta {
+      margin-top: 2px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--cta);
+    }
+
+    .card-arrow {
+      display: inline-block;
+      transition: transform 0.2s ease;
+    }
+
+    /* ---------- 출시 예정 티저 ---------- */
+    .soon {
+      margin: 0;
+      padding: 15px 18px;
+      border-radius: 18px;
+      border: 1px dashed rgba(160, 170, 230, 0.3);
+      background: rgba(16, 18, 46, 0.5);
+      text-align: center;
+    }
+
+    .soon-title {
+      margin: 0 0 3px;
+      font-size: clamp(0.86rem, 3.5vw, 0.94rem);
+      font-weight: 600;
+      color: #c3c8ee;
+      letter-spacing: -0.005em;
+      word-break: keep-all;
+    }
+
+    .soon-desc {
+      margin: 0;
+      font-size: 0.79rem;
+      font-weight: 400;
+      color: var(--dim);
+      letter-spacing: 0.01em;
+    }
+
+    /* ---------- 푸터 ---------- */
+    .foot {
+      margin-top: auto;
+      padding-top: 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .yt-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 999px;
+      font-size: clamp(0.89rem, 3.7vw, 0.96rem);
+      font-weight: 700;
+      letter-spacing: -0.005em;
+      color: #ffe1e8;
+      text-decoration: none;
+      background: linear-gradient(135deg, rgba(255, 45, 85, 0.2), rgba(255, 79, 216, 0.12));
+      border: 1px solid rgba(255, 77, 109, 0.58);
+      box-shadow: 0 0 20px rgba(255, 45, 85, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.18s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    @media (hover: hover) {
+      .yt-link:hover {
+        transform: translateY(-2px);
+        background: linear-gradient(135deg, rgba(255, 45, 85, 0.32), rgba(255, 79, 216, 0.2));
+        box-shadow: 0 0 28px rgba(255, 45, 85, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      }
+    }
+
+    .yt-link:active { transform: translateY(1px) scale(0.985); }
+
+    .yt-link:focus-visible {
+      outline: 3px solid #ffffff;
+      outline-offset: 4px;
+    }
+
+    .copy {
+      margin: 0;
+      font-size: 0.76rem;
+      font-weight: 400;
+      color: #7d84b3;
+      letter-spacing: 0.02em;
+      text-align: center;
+    }
+
+    /* ---------- PC: 중앙 정렬 카드 ---------- */
+    @media (min-width: 760px) {
+      body { align-items: center; padding: 26px 24px; }
+
+      .shell {
+        min-height: 0;
+        max-width: 520px;
+        gap: 20px;
+        padding: 40px 36px 26px;
+        border-radius: 36px;
+        background: linear-gradient(180deg, rgba(15, 17, 48, 0.76), rgba(8, 9, 28, 0.86));
+        border: 1px solid rgba(160, 180, 255, 0.16);
+        box-shadow: 0 34px 90px rgba(0, 0, 0, 0.62), 0 0 70px rgba(62, 233, 255, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        -webkit-backdrop-filter: blur(14px);
+        backdrop-filter: blur(14px);
+      }
+
+      .card { padding: 24px 22px 24px 24px; }
+    }
+
+    /* ---------- 움직임 줄이기 ---------- */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg" aria-hidden="true">
+    <div class="bg-grid"></div>
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="orb orb-3"></span>
+    <span class="orb orb-4"></span>
+    <span class="orb orb-5"></span>
+    <span class="spark spark-1">✦</span>
+    <span class="spark spark-2">✦</span>
+    <span class="spark spark-3">✦</span>
+    <span class="spark spark-4">✦</span>
+    <div class="bg-scan"></div>
+  </div>
+
+  <main class="shell">
+    <header class="hero">
+      <p class="badge">🎮 오늘도 버틴 당신을 위한 오락실</p>
+      <h1 class="title">버티는 하루</h1>
+      <p class="tagline">생각은 잠시 끄고, 30초만 부수고 터뜨리세요!</p>
+    </header>
+
+    <nav class="games" aria-label="스트레스 해소 게임">
+      <a class="card card--mole" href="https://hazellee0914.github.io/whac-a-mole/">
+        <span class="card-shine" aria-hidden="true"></span>
+        <span class="new-badge">NEW</span>
+        <span class="card-icon" aria-hidden="true">🔨</span>
+        <span class="card-body">
+          <span class="card-head">
+            <h2 class="card-title">두더지 잡기 <span class="card-accent">— 열받을 땐 부수세요</span></h2>
+          </span>
+          <span class="card-desc">회의, 야근, 잔소리… 올라오는 족족 망치로 쾅! <span class="nowrap">(30초 · 콤보 보너스)</span></span>
+          <span class="card-cta">플레이 <span class="card-arrow" aria-hidden="true">▶</span></span>
+        </span>
+      </a>
+
+      <a class="card card--balloon" href="https://hazellee0914.github.io/relieve_stress/">
+        <span class="card-shine" aria-hidden="true"></span>
+        <span class="card-icon" aria-hidden="true">🎈</span>
+        <span class="card-body">
+          <span class="card-head">
+            <h2 class="card-title">스트레스 풍선 터뜨리기</h2>
+          </span>
+          <span class="card-desc">떠오르는 스트레스 풍선을 톡톡! 마지막 5초 폭주 모드 <span class="nowrap">(30초)</span></span>
+          <span class="card-cta">플레이 <span class="card-arrow" aria-hidden="true">▶</span></span>
+        </span>
+      </a>
+    </nav>
+
+    <aside class="soon" aria-label="출시 예정 게임">
+      <p class="soon-title">🍽️ 접시 와장창 깨기 · 🫧 무한 뽁뽁이</p>
+      <p class="soon-desc">다음 스트레스 해소 게임 준비 중…</p>
+    </aside>
+
+    <footer class="foot">
+      <a class="yt-link" href="https://www.youtube.com/@beotneun_haru" target="_blank" rel="noopener noreferrer">▶ 유튜브 @beotneun_haru 보러가기</a>
+      <p class="copy">© 버티는 하루 · 오늘도 버텼다!</p>
+    </footer>
+  </main>
+</body>
+</html>
