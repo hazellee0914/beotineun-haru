@@ -252,6 +252,17 @@
       isolation: isolate;
     }
 
+    .card--plate {
+      --edge: linear-gradient(135deg, #ffb347, #ff5e62 55%, #ffe04a);
+      --glow: rgba(255, 140, 60, 0.26);
+      --glow-strong: rgba(255, 140, 60, 0.48);
+      --accent: #ffd27a;
+      --cta: #ffc46b;
+      --icon-bg: linear-gradient(145deg, rgba(255, 150, 60, 0.3), rgba(255, 90, 90, 0.18));
+      --icon-border: rgba(255, 160, 80, 0.56);
+      --icon-glow: rgba(255, 150, 60, 0.36);
+    }
+
     .card--bubble {
       --edge: linear-gradient(135deg, var(--cyan), #62ffcb 55%, var(--yellow));
       --glow: rgba(62, 233, 255, 0.25);
@@ -316,6 +327,7 @@
 
     .card--bubble .card-shine::before { animation-delay: 0.4s; }
     .card--balloon .card-shine::before { animation-delay: 1.4s; }
+    .card--plate .card-shine::before { animation-delay: 2.4s; }
 
     @keyframes card-shine {
       0%, 62% { left: -70%; }
@@ -342,6 +354,7 @@
     }
 
     .card--balloon .card-icon { animation-delay: -1.3s; }
+    .card--plate .card-icon { animation-delay: -2.2s; }
 
     @keyframes icon-bob {
       from { transform: translateY(-2px) rotate(-3deg); }
@@ -432,33 +445,6 @@
     .card-arrow {
       display: inline-block;
       transition: transform 0.2s ease;
-    }
-
-    /* ---------- 출시 예정 티저 ---------- */
-    .soon {
-      margin: 0;
-      padding: 15px 18px;
-      border-radius: 18px;
-      border: 1px dashed rgba(160, 170, 230, 0.3);
-      background: rgba(16, 18, 46, 0.5);
-      text-align: center;
-    }
-
-    .soon-title {
-      margin: 0 0 3px;
-      font-size: clamp(0.86rem, 3.5vw, 0.94rem);
-      font-weight: 600;
-      color: #c3c8ee;
-      letter-spacing: -0.005em;
-      word-break: keep-all;
-    }
-
-    .soon-desc {
-      margin: 0;
-      font-size: 0.79rem;
-      font-weight: 400;
-      color: var(--dim);
-      letter-spacing: 0.01em;
     }
 
     /* ---------- 푸터 ---------- */
@@ -568,9 +554,21 @@
     </header>
 
     <nav class="games" aria-label="스트레스 해소 게임">
-      <a class="card card--bubble" href="https://hazellee0914.github.io/bubble-wrap/">
+      <a class="card card--plate" href="https://hazellee0914.github.io/plate-Smashing-Game/">
         <span class="card-shine" aria-hidden="true"></span>
         <span class="new-badge">NEW</span>
+        <span class="card-icon" aria-hidden="true">🍽️</span>
+        <span class="card-body">
+          <span class="card-head">
+            <h2 class="card-title">접시 와장창 깨기 <span class="card-accent">— 쨍그랑 시원하게</span></h2>
+          </span>
+          <span class="card-desc">30초 동안 학원비·상사·육아·회식·마감 접시를 던져 와장창! 황금접시 30점·왕접시 20점, 마지막 5초 폭주 모드 점수 2배</span>
+          <span class="card-cta">플레이 <span class="card-arrow" aria-hidden="true">▶</span></span>
+        </span>
+      </a>
+
+      <a class="card card--bubble" href="https://hazellee0914.github.io/bubble-wrap/">
+        <span class="card-shine" aria-hidden="true"></span>
         <span class="card-icon" aria-hidden="true">🫧</span>
         <span class="card-body">
           <span class="card-head">
@@ -605,11 +603,6 @@
         </span>
       </a>
     </nav>
-
-    <aside class="soon" aria-label="출시 예정 게임">
-      <p class="soon-title">🍽️ 접시 와장창 깨기</p>
-      <p class="soon-desc">다음 스트레스 해소 게임 준비 중…</p>
-    </aside>
 
     <footer class="foot">
       <a class="yt-link" href="https://www.youtube.com/@beotneun_haru" target="_blank" rel="noopener noreferrer">▶ 유튜브 @beotneun_haru 보러가기</a>
