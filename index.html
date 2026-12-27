@@ -252,6 +252,17 @@
       isolation: isolate;
     }
 
+    .card--bubble {
+      --edge: linear-gradient(135deg, var(--cyan), #62ffcb 55%, var(--yellow));
+      --glow: rgba(62, 233, 255, 0.25);
+      --glow-strong: rgba(62, 233, 255, 0.46);
+      --accent: #7cf6ff;
+      --cta: #7cf6ff;
+      --icon-bg: linear-gradient(145deg, rgba(62, 233, 255, 0.3), rgba(98, 255, 203, 0.18));
+      --icon-border: rgba(62, 233, 255, 0.56);
+      --icon-glow: rgba(62, 233, 255, 0.36);
+    }
+
     .card--balloon {
       --edge: linear-gradient(135deg, var(--purple), var(--pink) 55%, var(--cyan));
       --glow: rgba(255, 79, 216, 0.22);
@@ -303,6 +314,7 @@
       animation: card-shine 5.6s ease-in-out infinite;
     }
 
+    .card--bubble .card-shine::before { animation-delay: 0.4s; }
     .card--balloon .card-shine::before { animation-delay: 1.4s; }
 
     @keyframes card-shine {
@@ -556,9 +568,21 @@
     </header>
 
     <nav class="games" aria-label="스트레스 해소 게임">
-      <a class="card card--mole" href="https://hazellee0914.github.io/whac-a-mole/">
+      <a class="card card--bubble" href="https://hazellee0914.github.io/bubble-wrap/">
         <span class="card-shine" aria-hidden="true"></span>
         <span class="new-badge">NEW</span>
+        <span class="card-icon" aria-hidden="true">🫧</span>
+        <span class="card-body">
+          <span class="card-head">
+            <h2 class="card-title">뽁뽁이 터뜨리기 <span class="card-accent">— 손끝 쾌감 100%</span></h2>
+          </span>
+          <span class="card-desc">고양이·강아지·토끼 3단계 뽁뽁이! 시간 가는 줄 모르고 톡톡 <span class="nowrap">(타임어택)</span></span>
+          <span class="card-cta">플레이 <span class="card-arrow" aria-hidden="true">▶</span></span>
+        </span>
+      </a>
+
+      <a class="card card--mole" href="https://hazellee0914.github.io/whac-a-mole/">
+        <span class="card-shine" aria-hidden="true"></span>
         <span class="card-icon" aria-hidden="true">🔨</span>
         <span class="card-body">
           <span class="card-head">
@@ -583,7 +607,7 @@
     </nav>
 
     <aside class="soon" aria-label="출시 예정 게임">
-      <p class="soon-title">🍽️ 접시 와장창 깨기 · 🫧 무한 뽁뽁이</p>
+      <p class="soon-title">🍽️ 접시 와장창 깨기</p>
       <p class="soon-desc">다음 스트레스 해소 게임 준비 중…</p>
     </aside>
 
