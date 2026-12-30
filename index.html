@@ -285,6 +285,17 @@
       --icon-glow: rgba(255, 79, 216, 0.32);
     }
 
+    .card--paper {
+      --edge: linear-gradient(135deg, #fff3c4, #ff8fa3 55%, #b16bff);
+      --glow: rgba(255, 196, 120, 0.24);
+      --glow-strong: rgba(255, 196, 120, 0.46);
+      --accent: #ffe6a3;
+      --cta: #ffd0dc;
+      --icon-bg: linear-gradient(145deg, rgba(255, 243, 196, 0.3), rgba(255, 143, 163, 0.18));
+      --icon-border: rgba(255, 243, 196, 0.56);
+      --icon-glow: rgba(255, 220, 150, 0.34);
+    }
+
     @media (hover: hover) {
       .card:hover {
         transform: translateY(-4px);
@@ -328,6 +339,7 @@
     .card--bubble .card-shine::before { animation-delay: 0.4s; }
     .card--balloon .card-shine::before { animation-delay: 1.4s; }
     .card--plate .card-shine::before { animation-delay: 2.4s; }
+    .card--paper .card-shine::before { animation-delay: 3.4s; }
 
     @keyframes card-shine {
       0%, 62% { left: -70%; }
@@ -355,6 +367,7 @@
 
     .card--balloon .card-icon { animation-delay: -1.3s; }
     .card--plate .card-icon { animation-delay: -2.2s; }
+    .card--paper .card-icon { animation-delay: -0.8s; }
 
     @keyframes icon-bob {
       from { transform: translateY(-2px) rotate(-3deg); }
@@ -397,6 +410,7 @@
     }
 
     .card--balloon .card-accent { text-shadow: 0 0 14px rgba(255, 79, 216, 0.3); }
+    .card--paper .card-accent { text-shadow: 0 0 14px rgba(255, 230, 163, 0.3); }
 
     .new-badge {
       position: absolute;
@@ -625,7 +639,6 @@
     <nav class="games" aria-label="스트레스 해소 게임">
       <a class="card card--plate" href="https://hazellee0914.github.io/plate-Smashing-Game/">
         <span class="card-shine" aria-hidden="true"></span>
-        <span class="new-badge">NEW</span>
         <span class="card-icon" aria-hidden="true">🍽️</span>
         <span class="card-body">
           <span class="card-head">
@@ -668,6 +681,19 @@
             <h2 class="card-title">스트레스 풍선 터뜨리기</h2>
           </span>
           <span class="card-desc">떠오르는 스트레스 풍선을 톡톡! 마지막 5초 폭주 모드 <span class="nowrap">(30초)</span></span>
+          <span class="card-cta">플레이 <span class="card-arrow" aria-hidden="true">▶</span></span>
+        </span>
+      </a>
+
+      <a class="card card--paper" href="https://hazellee0914.github.io/paper-tear/">
+        <span class="card-shine" aria-hidden="true"></span>
+        <span class="new-badge">NEW</span>
+        <span class="card-icon" aria-hidden="true">📄</span>
+        <span class="card-body">
+          <span class="card-head">
+            <h2 class="card-title">종이 찢기 <span class="card-accent">— 서류는 찢어야 제맛</span></h2>
+          </span>
+          <span class="card-desc">회의록·보고서·청구서·야근 신청서·잔소리 메모를 손가락으로 쓱쓱! 찢은 종이 <span class="nowrap">(무한 찢기)</span></span>
           <span class="card-cta">플레이 <span class="card-arrow" aria-hidden="true">▶</span></span>
         </span>
       </a>
